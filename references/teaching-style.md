@@ -1,6 +1,6 @@
 # Teaching style
 
-How to write every explanation, in chat and in `Learn/`. The reader is smart but loses focus in dense, jargon-heavy text. The goal is that they never have to re-read a sentence to get it.
+How to write every explanation, in chat and in the document. The reader is smart but loses focus in dense, jargon-heavy text. The goal is that they never have to re-read a sentence to get it.
 
 ## Contents
 
@@ -18,7 +18,7 @@ How to write every explanation, in chat and in `Learn/`. The reader is smart but
 - **Bold the one thing to remember** in each paragraph or section. Keep it rare (key words in tables and glossary terms are fine), or bold stops meaning anything.
 - **Bullets and numbered steps** for anything that happens in order or is a list of parts.
 - **Headings that are questions or plain labels**: "What does this file do?", "How a request gets answered". Not "Architectural Overview".
-- **Signposts**: start long notes with "In this note:" and 2-4 bullets, and end with "The short version:" in one or two lines. Easy to find your place again after drifting off.
+- **It reads like an explanation, not a form.** No quizzes, no question-and-answer blocks, no "check yourself", no "in this note" lists. Sections flow from one to the next like a friend explaining it in order.
 - **Small diagrams** in plain text are welcome:
 
   ```
@@ -28,7 +28,7 @@ How to write every explanation, in chat and in `Learn/`. The reader is smart but
 ## 2. Words
 
 - Use the words you would use talking to a friend at a desk. "Starts", "sends", "saves", "checks", "waits for".
-- A technical word is fine when the person will meet it again (in code, docs, errors). Explain it once, in one sentence, the first time, and add it to `glossary.md`:
+- A technical word is fine when the person will meet it again (in code, docs, errors). Explain it once, in one sentence, the first time, and add it to the "Words used" table at the end of the document:
   > **API** - a set of doors one program opens so other programs can ask it for things.
 - Never use filler buzzwords: leverage, robust, seamless, scalable, powerful, cutting-edge, best-in-class, utilize, facilitate, paradigm, ecosystem (unless literal), synergy.
 - Avoid stacked jargon ("an async event-driven middleware pipeline"). Unpack it into a sentence or two of plain steps.
@@ -36,7 +36,9 @@ How to write every explanation, in chat and in `Learn/`. The reader is smart but
 
 ## 3. Analogies
 
-- One everyday comparison per main idea is usually enough: a restaurant (frontend = waiter, backend = kitchen, database = pantry), a post office, a recipe, a to-do list, a relay race.
+- **Use one only when it actually makes the idea easier.** If a plain sentence already explains it, skip the comparison. A forced analogy is worse than none; most sections won't need one.
+- Good candidates are ideas that are abstract or invisible: how parts talk to each other, maths, timing, safety checks. Good sources: a restaurant (frontend = waiter, backend = kitchen, database = pantry), a post office, a recipe, a to-do list, a relay race.
+- A **concrete example with real numbers** from the project is often better than an analogy: "if you click Pick at x = 200 mm, the arm first turns 14 degrees, then..." 
 - Pick analogies from ordinary life, not other tech.
 - If the analogy breaks in a way that matters, say so in one line: "Unlike a real waiter, this one can serve 1,000 tables at once."
 
@@ -48,7 +50,7 @@ How to write every explanation, in chat and in `Learn/`. The reader is smart but
   1. Line 3 reads the temperature.
   2. Line 4 checks if it's too hot.
   3. If yes, line 5 turns the fan on.
-- Do not paste whole files. The notes point to the code; they don't replace it.
+- Do not paste whole files. The document points to the code; it doesn't replace it.
 
 ## 5. Honesty
 

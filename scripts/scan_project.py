@@ -44,7 +44,7 @@ CONFIG_SKIP = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "composer.loc
 
 ENTRY_NAMES = {
     "main", "index", "app", "server", "cli", "__main__", "manage", "run", "start", "program", "application",
-    "wsgi", "asgi", "bot", "game", "page", "layout", "sketch",
+    "wsgi", "asgi", "bot", "game", "sketch",
 }
 
 
