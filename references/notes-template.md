@@ -1,6 +1,6 @@
 # Notes templates
 
-Templates for the files in `Learn/`. Replace everything in `<angle brackets>`. Drop a section only if it truly has nothing in it; keep the order.
+Templates for the notes files. `Learn/` below means whichever output folder was chosen. Replace everything in `<angle brackets>`. Drop a section only if it truly has nothing in it; keep the order.
 
 ## Contents
 
@@ -61,7 +61,7 @@ Templates for the files in `Learn/`. Replace everything in `<angle brackets>`. D
 
 ## Questions I asked
 
-<Empty at first. Follow-up questions and their answers get added here.>
+Nothing yet.
 ```
 
 ---

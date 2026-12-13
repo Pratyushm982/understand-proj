@@ -15,7 +15,7 @@ How to write every explanation, in chat and in `Learn/`. The reader is smart but
 
 - **One idea per paragraph**, 1-3 sentences. If a paragraph needs "also" or "additionally", split it.
 - **Lead with the point.** First sentence says what this is for or what to remember. Details after.
-- **Bold the one thing to remember** in each section. Only one, or bold stops meaning anything.
+- **Bold the one thing to remember** in each paragraph or section. Keep it rare (key words in tables and glossary terms are fine), or bold stops meaning anything.
 - **Bullets and numbered steps** for anything that happens in order or is a list of parts.
 - **Headings that are questions or plain labels**: "What does this file do?", "How a request gets answered". Not "Architectural Overview".
 - **Signposts**: start long notes with "In this note:" and 2-4 bullets, and end with "The short version:" in one or two lines. Easy to find your place again after drifting off.

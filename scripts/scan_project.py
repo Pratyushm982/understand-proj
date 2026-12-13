@@ -36,10 +36,42 @@ MANIFESTS = {
     "next.config.mjs", "next.config.ts", "angular.json", "project.godot", "app.json", "manifest.json",
     "wrangler.toml", "vercel.json", "netlify.toml", ".env.example", "Package.swift",
 }
+THIRD_PARTY = {"references", "reference", "vendor", "vendors", "third_party", "thirdparty", "third-party",
+               "external", "externals", "extern", "deps", "lib-src", "submodules"}
+TEST_DIRS = {"test", "tests", "__tests__", "spec", "specs", "testing", "e2e"}
+CONFIG_EXT = {".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".xml", ".urdf", ".sdf", ".env.example"}
+CONFIG_SKIP = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "composer.lock", "tsconfig.tsbuildinfo"}
+
 ENTRY_NAMES = {
     "main", "index", "app", "server", "cli", "__main__", "manage", "run", "start", "program", "application",
     "wsgi", "asgi", "bot", "game", "page", "layout", "sketch",
 }
+
+
+def ignored_dirs(root):
+    """Plain folder names listed in the top-level .gitignore (simple patterns only)."""
+    names = set()
+    try:
+        with open(os.path.join(root, ".gitignore"), encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                line = line.strip().strip("/")
+                if line and not line.startswith(("#", "!")) and not any(c in line for c in "*?[") and "/" not in line:
+                    names.add(line)
+    except OSError:
+        pass
+    return names
+
+
+def kind_of(rel, gitignored):
+    parts = rel.split("/")[:-1]
+    if any(p in gitignored for p in parts):
+        return "git-ignored"
+    if any(p.lower() in THIRD_PARTY for p in parts):
+        return "third-party / copied"
+    base = os.path.basename(rel).lower()
+    if any(p.lower() in TEST_DIRS for p in parts) or base.startswith("test_") or ".test." in base or ".spec." in base or base.endswith("_test.py"):
+        return "tests"
+    return "app"
 
 
 def count_lines(path):
@@ -63,8 +95,10 @@ def main():
     if not os.path.isdir(root):
         sys.exit(f"Not a folder: {root}")
 
+    gitignored = ignored_dirs(root)
     by_lang = defaultdict(list)
-    docs, manifests, entries = [], [], []
+    docs, manifests, entries, configs = [], [], [], []
+    other = defaultdict(list)
     top_dirs = defaultdict(int)
 
     for dirpath, dirnames, filenames in os.walk(root):
@@ -78,11 +112,17 @@ def main():
             ext = ext.lower()
             if name in MANIFESTS:
                 manifests.append(rel)
+            elif (ext in CONFIG_EXT or name.endswith(".env.example")) and name not in CONFIG_SKIP:
+                configs.append(rel)
             if ext in DOC_EXT and (depth <= 1 or "doc" in rel.lower() or stem.upper() in {"README", "CLAUDE"}):
                 if stem.lower() not in {"license", "requirements"}:
                     docs.append(rel)
             if ext in LANGS and not name.endswith((".min.js", ".min.css", ".d.ts")):
                 lines = count_lines(full)
+                k = kind_of(rel, gitignored)
+                if k != "app":
+                    other[k].append((rel, lines))
+                    continue
                 by_lang[LANGS[ext]].append((rel, lines))
                 top = rel.split("/")[0] if "/" in rel else "(root)"
                 top_dirs[top] += 1
@@ -95,7 +135,10 @@ def main():
     t, advice = tier(n)
 
     print(f"PROJECT: {root}")
-    print(f"SIZE TIER: {t}  ({n} source files, ~{total_lines} lines) -> {advice}\n")
+    print(f"SIZE TIER: {t}  ({n} app source files, ~{total_lines} lines) -> {advice}")
+    for k, files in other.items():
+        print(f"  not counted: {len(files)} {k} files (~{sum(l for _, l in files)} lines)")
+    print()
 
     print("DOCS (read these first):")
     for d in docs[:40] or ["(none found)"]:
@@ -106,6 +149,12 @@ def main():
     print("\nMANIFESTS / CONFIG (what it depends on and how it's built):")
     for m in manifests[:30] or ["(none found)"]:
         print(f"  {m}")
+
+    print("\nCONFIG / DATA FILES (settings, numbers, scenes, schemas):")
+    for c in configs[:30] or ["(none found)"]:
+        print(f"  {c}")
+    if len(configs) > 30:
+        print(f"  ... and {len(configs) - 30} more")
 
     print("\nLIKELY ENTRY POINTS (where the program starts):")
     for e in entries[:20] or ["(none obvious - look for setup()/loop(), main(), or the manifest's start script)"]:
@@ -118,6 +167,10 @@ def main():
     print("\nLANGUAGES:")
     for lang, files in sorted(by_lang.items(), key=lambda x: -sum(l for _, l in x[1])):
         print(f"  {lang:<22} {len(files):>5} files  {sum(l for _, l in files):>8} lines")
+
+    for k, files in other.items():
+        dirs = sorted({f.split("/")[0] for f, _ in files})
+        print(f"\nNOT COUNTED ({k}): folders {', '.join(dirs[:10])} - mention briefly, don't teach in depth")
 
     print("\nBIGGEST SOURCE FILES (often where the core logic lives):")
     for rel, lines in sorted(source, key=lambda x: -x[1])[:15]:
