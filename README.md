@@ -1,6 +1,6 @@
 <h1 align="center">UnderstandProj</h1>
 
-<h4 align="center">A <a href="https://docs.claude.com/en/docs/claude-code/skills">Claude Code skill</a> that teaches you any project in plain, ADHD-friendly language and writes it all up in one easy-to-read document.</h4>
+<h4 align="center">A <a href="https://docs.claude.com/en/docs/claude-code/skills">Claude Code skill</a> that teaches you any project in plain, ADHD-friendly language and writes it all up in one easy-to-read PDF.</h4>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Claude%20Code-skill-d97757.svg" alt="Claude Code skill">
@@ -23,7 +23,8 @@ Open a project, type `/understand-proj`, and Claude explains how it works the wa
 
 ## Key Features
 
-* **One readable document** — a single `<project>-explained.md`, not a folder of notes
+* **One readable PDF** — a single `<project>-explained.pdf` with page numbers and bookmarks, not a folder of notes
+* **One folder for everything** — set a folder once and the PDFs from all your projects land there
 * **Docs first, then code** — reads the README, docs and plans to learn what the project is *meant* to do, then follows the code from where it starts
 * **Plain language** — every technical word is explained once in one sentence and collected in a "Words used" table at the end
 * **Examples when they help** — a worked example with real numbers, or an everyday comparison, only where it makes an idea easier
@@ -34,7 +35,7 @@ Open a project, type `/understand-proj`, and Claude explains how it works the wa
 
 ## How To Use
 
-You'll need [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), [Git](https://git-scm.com) and Python 3.8+ (Python is only used for a small file-counting script).
+You'll need [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), [Git](https://git-scm.com) and Python 3.8+ (no packages to install). The PDF is made with Chrome, Edge, Chromium or Brave, whichever you have; without one you get a web page you can print to PDF.
 
 Install it as a personal skill:
 
@@ -52,15 +53,18 @@ Then open Claude Code in any project folder and type:
 
 | You type | What happens |
 |---|---|
-| `/understand-proj` | A full explainer of the project, saved as `<project>-explained.md` in the project root |
+| `/understand-proj` | A full explainer of the project, saved as `<project>-explained.pdf` |
 | `/understand-proj the payment flow` | Just enough big picture, then a deep dive into that part |
-| "explain this project to me, save it in D:\Notes" | Same, but the document goes to the folder you name and the project stays untouched |
+| "explain this project to me, save it in D:\Notes" | Same, but this one PDF goes to the folder you name |
+| "/understand-proj always save in D:\Notes" | Same, and every later PDF, from any project, goes there too |
+
+Until you set a folder, PDFs are saved in the project itself. The setting lives in `~/.claude/understand-proj/`, along with the text drafts used to update a PDF later.
 
 After that, ask about any part in the chat ("explain the maths part more simply"). Useful answers get added to the document.
 
 ## What You Get
 
-One markdown file, in this order:
+One PDF, in this order:
 
 1. **What it is**: one short paragraph
 2. **The big picture**: the main parts and a small diagram of how they connect
@@ -77,7 +81,8 @@ understand-proj/
 │   ├── teaching-style.md        # the plain-language rules, with before/after examples
 │   └── doc-template.md          # the shape of the explainer document
 └── scripts/
-    └── scan_project.py          # maps a project: docs, entry points, languages, size tier
+    ├── scan_project.py          # maps a project: docs, entry points, languages, size tier
+    └── make_pdf.py              # lays the document out as a PDF and saves it in the right folder
 ```
 
 ## License

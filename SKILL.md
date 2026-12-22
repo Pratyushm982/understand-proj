@@ -1,6 +1,6 @@
 ---
 name: understand-proj
-description: Explains a whole project in plain, ADHD-friendly language - reads the docs first, then the code, and writes one easy-to-read document that explains what each part does, how it was built and why, with examples or comparisons where they help. Use whenever someone wants to understand, learn, get a walkthrough of, or be taught a project or codebase they are in ("explain this project to me", "how does this repo work", "teach me this code", "I don't get how this was built", "walk me through this"), or types /understand-proj, even if they do not ask for a document.
+description: Explains a whole project in plain, ADHD-friendly language - reads the docs first, then the code, and writes one easy-to-read PDF that explains what each part does, how it was built and why, with examples or comparisons where they help. Use whenever someone wants to understand, learn, get a walkthrough of, or be taught a project or codebase they are in ("explain this project to me", "how does this repo work", "teach me this code", "I don't get how this was built", "walk me through this"), or types /understand-proj, even if they do not ask for a document.
 argument-hint: "[optional: a part to focus on, e.g. 'the login flow']"
 ---
 
@@ -18,7 +18,7 @@ $ARGUMENTS
 - They want a proper write-up to learn from, not just a quick answer
 - They want one part explained in depth (pass it as the focus)
 
-Not for: fixing bugs, reviewing code quality, or writing a README. Explaining is the whole job; do not change their code. The only file this skill writes is the explainer document.
+Not for: fixing bugs, reviewing code quality, or writing a README. Explaining is the whole job; do not change their code. The only thing this skill produces is the explainer document.
 
 ## The voice (read this first, it is the point of the skill)
 
@@ -74,11 +74,24 @@ Do not run the project or install anything. If you are unsure how something work
 
 Write **one single document** that explains the project from top to bottom, using [doc-template.md](references/doc-template.md). One file is easier to read start to finish and to come back to than a folder of notes, so don't split it.
 
-**Where it goes.** The file is named `<project-name>-explained.md`.
-- If the user named an output folder (in the command, the conversation or their memory/CLAUDE.md), write it there and nowhere else; the project itself is then left completely untouched.
-- Otherwise write it in the project root.
-- If you can't tell which they want, ask once before writing.
-- If the file already exists, ask before replacing it.
+The person gets a **PDF**, because it opens anywhere and is easy to read; a raw markdown file isn't. You write the text as a markdown draft, and a script lays it out:
+
+1. Write the draft to a temporary folder (your scratchpad or the system temp folder), not into the project.
+2. Turn it into the PDF:
+
+   ```bash
+   python <folder of this SKILL.md>/scripts/make_pdf.py <draft.md> --name <project-name> --project <project-path>
+   ```
+
+3. Read what it prints: it gives the exact path of the finished file.
+
+**Where it goes.** The script decides, so don't ask and don't work it out yourself. The file is `<project-name>-explained.pdf`, saved in the person's saved folder if they have set one, otherwise in the project folder.
+- They name a folder for this one document: add `--out <folder>`.
+- They want every document in one folder from now on: run `make_pdf.py --set-folder <folder>` once. It is remembered for all projects.
+- The script says the file already exists: ask before running it again with `--replace`.
+- It could not make a PDF (no Chrome, Edge, Chromium or Brave found): it saves a web page instead. Tell them, and that Print > Save as PDF in any browser finishes the job.
+
+Keep lines in text diagrams under about 90 characters so they fit the page width.
 
 What goes in it, in this order:
 
@@ -95,19 +108,19 @@ Mark guesses as guesses. Length follows the project: a small one may be 150 line
 Keep the chat reply short; the explaining happens in the document. Say:
 
 1. What the project is, in 2-3 lines.
-2. Where the document is (full path) and the parts it covers, one line each.
+2. Where the PDF is (full path) and the parts it covers, one line each.
 3. What you left out and why (only for medium/large projects).
 4. That they can ask about any part, and you'll explain it differently or in more depth.
 
 ### When they ask follow-ups
 
-Answer in the same voice. If the answer fills a real gap, add it to the matching section of the document (not a separate Q&A list) and say you did.
+Answer in the same voice. If the answer fills a real gap, add it to the matching section of the document (not a separate Q&A list) and say you did. To do that, copy the kept draft (the script printed its path, `~/.claude/understand-proj/drafts/<project-name>.md`), edit the copy and run `make_pdf.py` on it with `--replace`.
 
 ## Examples
 
 **Example 1:**
 Input: `/understand-proj` in a 12-file Arduino robot-arm project
-Output: small tier. `robot-arm-explained.md` with sections for start-up and the main loop, servo control, serial commands, and the inverse-kinematics maths (where an "arm as a folding ruler" comparison actually helps). Chat gives a 2-line summary and the file path.
+Output: small tier. `robot-arm-explained.pdf` with sections for start-up and the main loop, servo control, serial commands, and the inverse-kinematics maths (where an "arm as a folding ruler" comparison actually helps). Chat gives a 2-line summary and the file path.
 
 **Example 2:**
 Input: "explain how this repo works, I didn't write it" in a 600-file Next.js app

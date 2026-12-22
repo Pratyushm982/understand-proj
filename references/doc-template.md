@@ -1,6 +1,6 @@
 # Document template
 
-The shape of the single explainer document. Replace everything in `<angle brackets>`. It should read top to bottom like one long, friendly explanation, not a form: write proper sentences between headings, and leave out any section that has nothing useful in it.
+The shape of the single explainer document. Write it as a markdown draft; `scripts/make_pdf.py` turns it into the PDF. Use only headings, paragraphs, lists, tables, quotes, code blocks, bold and italics (no raw HTML or images). Replace everything in `<angle brackets>`. It should read top to bottom like one long, friendly explanation, not a form: write proper sentences between headings, and leave out any section that has nothing useful in it.
 
 ```markdown
 # <Project name>, explained
